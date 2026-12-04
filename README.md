@@ -7,6 +7,17 @@ Scores each month for a set of cities on weather, cost and crowds to find the be
 **Tools:** Python, pandas, SQLite, REST APIs
 
 
+## Key findings
+![Trip score heatmap](images/score_heatmap.png)
+
+![What drives each city's best month](images/best_month_drivers.png)
+
+- **Prague scores highest overall (74 in June)**, mainly because it's the cheapest city. Its June–September window (69–74) is the strongest stretch in the dataset.
+- **Northern cities need summer:** Paris and London peak in August (66), and both fall to the 20s–30s in winter. Amsterdam ranks last all year (max 43), held back by the highest prices and cooler weather.
+- **Southern cities peak in the shoulder season:** Barcelona and Rome both score best in October (67) and dip in high summer, when heat and crowds hit. Barcelona falls to 46 in August.
+- **For autumn and winter trips, Barcelona holds up best**, scoring 57–62 from November to January, when every northern city drops sharply.
+
+
 ## Data sources
 - **Weather:** [Open-Meteo Historical API](https://open-meteo.com/): daily temperature and rainfall, 2021–2025
 - **Exchange rates:** [Frankfurter API](https://frankfurter.dev/): daily ECB reference rates vs SGD
@@ -39,6 +50,7 @@ Each city-month is scored 0–100 on five factors, then combined into a weighted
 | `05_airbnb.ipynb` | Cleans Airbnb listings, estimates typical nightly prices in SGD and builds a seasonal price index |
 | `06_crowds.ipynb` | Builds a monthly crowd index from Eurostat tourism data, adjusted for month length |
 | `07_scoring.ipynb` | Scores each factor 0–100, combines them with weights, and runs a sensitivity analysis |
+| `08_charts.ipynb` | Creates the score heatmap and best-month driver chart |
 
 
 ## Project structure
@@ -49,6 +61,8 @@ Each city-month is scored 0–100 on five factors, then combined into a weighted
 
 
 ## Limitations
+- **Scores are relative:** 100 means best within this set of cities and months, not an absolute standard. Adding or removing cities changes the scores.
+- **Weights and the ideal temperature are judgment calls.** The sensitivity analysis shows how results change under different assumptions.
 - **Airbnb seasonality** is based on Mar/Jun/Sep 2026 snapshots only. December snapshots had no price data, so winter months borrow the nearest available snapshot. Prague has only Jun/Sep.
 - **Snapshot prices** reflect listings around each collection date, so they likely understate true peak-season premiums.
 - **Exchange rates** show little consistent monthly seasonality, so they carry a low weight in the final score.
@@ -63,7 +77,7 @@ Each city-month is scored 0–100 on five factors, then combined into a weighted
 - [x] Accommodation prices (Airbnb)
 - [x] Tourist crowds (Eurostat)
 - [x] Scoring model
-- [ ] Visualisations
+- [x] Visualisations
 
 
 *Data: Inside Airbnb (insideairbnb.com), Open-Meteo, Frankfurter / European Central Bank, Eurostat.*

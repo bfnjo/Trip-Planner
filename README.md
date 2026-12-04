@@ -3,6 +3,7 @@
 Scores each month for a set of cities on weather, cost and crowds to find the best time to travel.
 
 **Cities:** Paris, Barcelona, Rome, Amsterdam, Prague, London
+
 **Tools:** Python, pandas, SQLite, REST APIs
 
 

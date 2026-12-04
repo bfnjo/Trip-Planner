@@ -14,6 +14,21 @@ Scores each month for a set of cities on weather, cost and crowds to find the be
 - **Crowds:** [Eurostat](https://ec.europa.eu/eurostat/) dataset `tour_occ_nin2m`: monthly nights spent in tourist accommodation by NUTS 2 region, 2022–2025
 
 
+## Methodology
+Each city-month is scored 0–100 on five factors, then combined into a weighted total.
+
+| Factor | Measure | Scoring | Weight |
+|---|---|---|---|
+| Temperature | Average daily temp | 100 at 20°C, −8 points per degree away | 30% |
+| Rain | % of rainy days (≥1 mm) | Min-max scaled, fewer is better | 20% |
+| Price | Estimated nightly Airbnb price (SGD) | Min-max scaled, cheaper is better | 25% |
+| Crowds | Nights spent vs yearly average | Min-max scaled, quieter is better | 20% |
+| Exchange rate | SGD strength vs yearly average | Min-max scaled, stronger is better | 5% |
+
+- **Missing data:** When a factor is missing (London's crowds), the total uses only the factors available, with their weights rescaled to sum to 100%. These rows are flagged `complete = False`.
+- **Sensitivity analysis:** The best month per city is recalculated under four traveller profiles (balanced, budget, weather-only, avoid-crowds) to test how much the answer depends on the weights.
+
+
 ## Pipeline
 | Notebook | What it does |
 |---|---|
@@ -23,6 +38,7 @@ Scores each month for a set of cities on weather, cost and crowds to find the be
 | `04_database.ipynb` | Loads and  cleans all tables into SQLite and joins them into a `city_month` view |
 | `05_airbnb.ipynb` | Cleans Airbnb listings, estimates typical nightly prices in SGD and builds a seasonal price index |
 | `06_crowds.ipynb` | Builds a monthly crowd index from Eurostat tourism data, adjusted for month length |
+| `07_scoring.ipynb` | Scores each factor 0–100, combines them with weights, and runs a sensitivity analysis |
 
 
 ## Project structure
@@ -46,7 +62,7 @@ Scores each month for a set of cities on weather, cost and crowds to find the be
 - [x] SQLite database (weather + FX)
 - [x] Accommodation prices (Airbnb)
 - [x] Tourist crowds (Eurostat)
-- [ ] Scoring model
+- [x] Scoring model
 - [ ] Visualisations
 
 

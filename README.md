@@ -11,6 +11,7 @@ Scores each month for a set of cities on weather, cost and crowds to find the be
 - **Weather:** [Open-Meteo Historical API](https://open-meteo.com/): daily temperature and rainfall, 2021–2025
 - **Exchange rates:** [Frankfurter API](https://frankfurter.dev/): daily ECB reference rates vs SGD
 - **Accommodation:** [Inside Airbnb](https://insideairbnb.com/): quarterly listing snapshots, used under CC BY 4.0
+- **Crowds:** [Eurostat](https://ec.europa.eu/eurostat/) dataset `tour_occ_nin2m`: monthly nights spent in tourist accommodation by NUTS 2 region, 2022–2025
 
 
 ## Pipeline
@@ -19,8 +20,9 @@ Scores each month for a set of cities on weather, cost and crowds to find the be
 | `01_weather.ipynb` | Collects daily historical weather for each city |
 | `02_weather_monthly.ipynb` | Summarises daily data into a typical climate for each month |
 | `03_fx.ipynb` | Measures exchange-rate seasonality, with the year-to-year trend removed |
-| `04_database.ipynb` | Loads clean data into SQLite and joins it into a `city_month` view |
-| `05_airbnb.ipynb` | Cleans Airbnb listings, estimates typical nightly prices in SGD, and builds a seasonal price index |
+| `04_database.ipynb` | Loads and  cleans all tables into SQLite and joins them into a `city_month` view |
+| `05_airbnb.ipynb` | Cleans Airbnb listings, estimates typical nightly prices in SGD and builds a seasonal price index |
+| `06_crowds.ipynb` | Builds a monthly crowd index from Eurostat tourism data, adjusted for month length |
 
 
 ## Project structure
@@ -34,6 +36,8 @@ Scores each month for a set of cities on weather, cost and crowds to find the be
 - **Airbnb seasonality** is based on Mar/Jun/Sep 2026 snapshots only. December snapshots had no price data, so winter months borrow the nearest available snapshot. Prague has only Jun/Sep.
 - **Snapshot prices** reflect listings around each collection date, so they likely understate true peak-season premiums.
 - **Exchange rates** show little consistent monthly seasonality, so they carry a low weight in the final score.
+- **Crowd data is regional (NUTS 2), not city-level.** For example, Barcelona's figures cover all of Cataluña, including beach resorts, which likely exaggerates its summer peak.
+- **London has no crowd data**, as the UK is no longer covered by Eurostat's regional statistics.
 
 
 ## Status
@@ -41,10 +45,9 @@ Scores each month for a set of cities on weather, cost and crowds to find the be
 - [x] Exchange rates
 - [x] SQLite database (weather + FX)
 - [x] Accommodation prices (Airbnb)
-- [ ] Add Airbnb to database
-- [ ] Tourist crowds
+- [x] Tourist crowds (Eurostat)
 - [ ] Scoring model
 - [ ] Visualisations
 
 
-*Data: Inside Airbnb (insideairbnb.com), Open-Meteo, Frankfurter / European Central Bank.*
+*Data: Inside Airbnb (insideairbnb.com), Open-Meteo, Frankfurter / European Central Bank, Eurostat.*

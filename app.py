@@ -152,7 +152,7 @@ def page_city():
     m1, m2, m3, m4 = st.columns(4)
     m1.metric("Avg temp", f"{row.temp_avg:.1f}°C", border=True)
     m2.metric("Rainy days", f"{row.rainy_day_pct:.0f}%", border=True)
-    m3.metric("Est. price", f"S${row.est_price_sgd:.0f}/night", border=True)
+    m3.metric("Price / night", f"S${row.est_price_sgd:.0f}", border=True)
     m4.metric("Crowds vs avg", "n/a" if pd.isna(row.crowd_index) else f"{row.crowd_index:.2f}×", border=True)
 
     left, right = st.columns([3, 2], gap="large")

@@ -1,5 +1,7 @@
 # Trip Planner: Best Time to Visit
 
+**[▶ Try the interactive dashboard](https://euro-trip-planner.streamlit.app)**
+
 Scores each month for a set of cities on weather, cost and crowds to find the best time to travel.
 
 **Cities:** Paris, Barcelona, Rome, Amsterdam, Prague, London

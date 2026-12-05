@@ -146,6 +146,15 @@ def page_city():
     cdf = df[df["city"] == city].sort_values("month")
     best_month = cdf.loc[cdf["total_score"].idxmax(), "month_name"]
 
+    month = st.select_slider("Month", options=list(cdf["month_name"]), value=best_month)
+    row = cdf[cdf["month_name"] == month].iloc[0]
+
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Avg temp", f"{row.temp_avg:.1f}°C", border=True)
+    m2.metric("Rainy days", f"{row.rainy_day_pct:.0f}%", border=True)
+    m3.metric("Est. price", f"S${row.est_price_sgd:.0f}/night", border=True)
+    m4.metric("Crowds vs avg", "n/a" if pd.isna(row.crowd_index) else f"{row.crowd_index:.2f}×", border=True)
+
     left, right = st.columns([3, 2], gap="large")
     with left:
         st.markdown(f"**{city}: score through the year**")
@@ -158,16 +167,6 @@ def page_city():
         st.plotly_chart(line, config=CHART_CONFIG)
 
     with right:
-        month = st.select_slider("Month", options=list(cdf["month_name"]), value=best_month)
-        row = cdf[cdf["month_name"] == month].iloc[0]
-
-        m1, m2 = st.columns(2)
-        m1.metric("Avg temp", f"{row.temp_avg:.1f}°C", border=True)
-        m2.metric("Rainy days", f"{row.rainy_day_pct:.0f}%", border=True)
-        m3, m4 = st.columns(2)
-        m3.metric("Est. price", f"S${row.est_price_sgd:.0f}/night", border=True)
-        m4.metric("Crowds vs avg", "n/a" if pd.isna(row.crowd_index) else f"{row.crowd_index:.2f}×", border=True)
-
         factors = pd.DataFrame({
             "Factor": list(FACTOR_LABELS.values()),
             "Score": [row[c] for c in FACTOR_LABELS],
@@ -185,6 +184,6 @@ def page_city():
 # ---------- Navigation bar ----------
 pages = [
     st.Page(page_overview, title="Best time to visit", icon=":material/calendar_month:", default=True),
-    st.Page(page_city, title="City explorer", icon=":material/location_city:"),
+    st.Page(page_city, title="City explorer", icon=":material/location_city:", url_path="city-explorer"),
 ]
 st.navigation(pages, position="top").run()
